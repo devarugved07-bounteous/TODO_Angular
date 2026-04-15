@@ -18,14 +18,23 @@ export class LoginComponent {
   ) {}
 
   login() {
-    this.authService.login(this.username, this.password)
-      .subscribe((res: any) => {
+  this.message = ''; // reset message
+
+  this.authService.login(this.username, this.password)
+    .subscribe({
+      next: (res: any) => {
+        console.log(res);
+
         if (res.success) {
           localStorage.setItem('token', 'true');
           this.router.navigate(['dashboard']);
         } else {
-          this.message = 'Invalid credentials';
+          this.message = 'Invalid username or password';
         }
-      });
-  }
+      },
+      error: () => {
+        this.message = 'Server not reachable';
+      }
+    });
+}
 }

@@ -5,19 +5,19 @@
 
     <button class="btn-danger" (click)="logout()">Logout</button>
 
-    <h3 style="margin-top: 20px;">Todo List</h3>
+<h3 class="todo-title">Todo List</h3>
 
     <input [(ngModel)]="newTodo" placeholder="Enter new task">
     <button (click)="addTodo()">Add Task</button>
 
-    <p *ngIf="todos.length === 0" style="text-align:center; opacity:0.8;">
+<p *ngIf="todos.length === 0" class="no-tasks">
       No tasks yet
     </p>
 
     <ul>
-      <li *ngFor="let todo of todos; let i = index">
+<li *ngFor="let todo of todos; let i = index" class="todo-item">
         {{ todo }}
-        <button class="btn-danger" (click)="deleteTodo(i)">X</button>
+        <button class="btn-danger delete-btn" (click)="deleteTodo(i)">X</button>
       </li>
     </ul>
 
