@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="card">
+    <h2>Welcome Back</h2>
+
+    <input [(ngModel)]="username" placeholder="Username">
+    <input [(ngModel)]="password" type="password" placeholder="Password">
+
+    <button (click)="login()">Login</button>
+
+    <p style="color: #ffdddd; text-align:center; margin-top:10px;">
+      {{ message }}
+    </p>
+  </div>
+</div>
